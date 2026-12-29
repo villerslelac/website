@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "sections": {
+    "collectionTypes": {
+      "groups": [
+        {
+          "parent": null,
+          "name": "Actualités et agenda",
+          "id": "grp_26c54f7bf52f4bab85ac2bb8",
+          "children": [
+            {
+              "uid": "api::post.post",
+              "type": "contentType"
+            },
+            {
+              "uid": "api::tag.tag",
+              "type": "contentType"
+            },
+            {
+              "uid": "api::event.event",
+              "type": "contentType"
+            }
+          ]
+        },
+        {
+          "parent": null,
+          "name": "Documents",
+          "id": "grp_3d43a6a67ac44583b4d39a8d",
+          "children": [
+            {
+              "uid": "api::report-folder.report-folder",
+              "type": "contentType"
+            },
+            {
+              "uid": "api::report.report",
+              "type": "contentType"
+            },
+            {
+              "uid": "api::bulletin.bulletin",
+              "type": "contentType"
+            }
+          ]
+        },
+        {
+          "parent": null,
+          "name": "Site",
+          "id": "grp_9d2b29aefcb547cfab498afc",
+          "children": [
+            {
+              "uid": "api::page.page",
+              "type": "contentType"
+            },
+            {
+              "uid": "api::poi.poi",
+              "type": "contentType"
+            },
+            {
+              "uid": "api::council-member.council-member",
+              "type": "contentType"
+            }
+          ]
+        },
+        {
+          "parent": null,
+          "name": "Autre",
+          "id": "grp_83c3e049fcad49998cbc6789",
+          "children": [
+            {
+              "uid": "plugin::users-permissions.user",
+              "type": "contentType"
+            }
+          ]
+        }
+      ]
+    },
+    "singleTypes": {
+      "groups": []
+    }
+  }
+}

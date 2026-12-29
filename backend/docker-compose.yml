@@ -1,37 +1,26 @@
-version: "3.9"
-
 services:
-  directus:
-    image: directus/directus:10.10.4
-    container_name: directus
+  mysql:
+    image: mysql:8.4
+    container_name: strapi-db
     ports:
-      - 8055:8055
+      - "3306:3306"
     volumes:
-      - ./uploads:/directus/uploads
-      - ./extensions:/directus/extensions
+      - ../database:/var/lib/mysql
     environment:
-      KEY: "replace-with-random-value"
-      SECRET: "replace-with-random-value"
-      ADMIN_EMAIL: "admin@example.com"
-      ADMIN_PASSWORD: "d1r3ctu5"
-      DB_CLIENT: "postgres"
-      DB_HOST: "directus-db"
-      DB_PORT: "5432"
-      DB_DATABASE: "directus"
-      DB_USER: "directus"
-      DB_PASSWORD: "directus"
-      WEBSOCKETS_ENABLED: "true"
-    depends_on:
-      - postgres
+      MYSQL_ROOT_PASSWORD: strapi
+      MYSQL_DATABASE: strapi
+      MYSQL_USER: strapi
+      MYSQL_PASSWORD: strapi
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
-  postgres:
-    image: postgres:16-alpine
-    container_name: directus-db
+  mailpit:
+    image: axllent/mailpit
+    container_name: strapi-mail
     ports:
-      - 5432:5432
-    volumes:
-      - ./database:/var/lib/postgresql/data
-    environment:
-      - POSTGRES_PASSWORD=directus
-      - POSTGRES_USER=directus
-      - POSTGRES_DB=directus
+      - "1025:1025"
+      - "8025:8025"

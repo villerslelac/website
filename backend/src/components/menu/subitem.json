@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_menu_subitems",
+  "info": {
+    "displayName": "Subitem"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "link": {
+      "type": "string",
+      "required": true
+    }
+  },
+  "config": {}
+}

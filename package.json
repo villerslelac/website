@@ -1,7 +1,7 @@
 {
   "name": "website",
   "packageManager": "pnpm@8.15.0",
-  "version": "3.0.1",
+  "version": "4.0.0",
   "private": true,
   "devDependencies": {
     "husky": "^9.0.10"

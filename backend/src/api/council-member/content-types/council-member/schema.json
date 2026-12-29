@@ -1,0 +1,49 @@
+{
+  "kind": "collectionType",
+  "collectionName": "council_members",
+  "info": {
+    "singularName": "council-member",
+    "pluralName": "council-members",
+    "displayName": "Élu"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "order": {
+      "type": "integer",
+      "required": true
+    },
+    "profilePicture": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "group": {
+      "type": "enumeration",
+      "required": true,
+      "default": "Conseiller",
+      "enum": [
+        "Maire",
+        "Adjoint",
+        "Conseiller délégué",
+        "Conseiller"
+      ]
+    },
+    "firstname": {
+      "type": "string",
+      "required": true
+    },
+    "lastname": {
+      "type": "string",
+      "required": true
+    },
+    "position": {
+      "type": "richtext",
+      "required": true
+    }
+  }
+}

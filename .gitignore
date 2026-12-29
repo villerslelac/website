@@ -21,3 +21,6 @@ yarn-error.log*
 .history/
 *.sublime-settings
 .*.swp
+
+# Dev
+/database
